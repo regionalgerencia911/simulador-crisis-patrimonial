@@ -187,3 +187,12 @@ end $$;
 insert into public.settings (id, data)
 values (1, '{"weights":{"comunicacion":20,"evaluacion":15,"decisiones":25,"protocolos":20,"coordinacion":10,"registro":10},"passingScore":80,"retentionDays":180,"disabledScenarios":[]}')
 on conflict (id) do nothing;
+
+-- ───────────────────────── Permisos de la Data API ─────────────────────────
+-- Necesarios si el proyecto se creó sin "Grant API access to new tables automatically".
+-- El acceso real a cada fila lo siguen controlando las políticas RLS de arriba.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+grant execute on function public.app_role(), public.app_region() to authenticated;
+revoke execute on function public.purge_expired_transcripts() from anon, authenticated;
