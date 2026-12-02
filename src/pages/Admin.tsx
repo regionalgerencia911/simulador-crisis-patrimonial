@@ -342,14 +342,14 @@ export function Collaborators() {
       {edit && (
         <Modal title={edit.id ? 'Editar colaborador' : 'Nuevo colaborador'} onClose={() => setEdit(null)}>
           <div className="field"><label>Nombre completo</label><input value={edit.name} onChange={(e) => setEdit({ ...edit, name: e.target.value })} maxLength={120} /></div>
-          <div className="field"><label>Correo</label><input type="email" value={edit.email} disabled={!!edit.id && !DEMO_MODE} onChange={(e) => setEdit({ ...edit, email: e.target.value })} maxLength={200} /></div>
+          <div className="field"><label>Correo</label><input type="email" autoComplete="off" name="collaborator-email" value={edit.email} disabled={!!edit.id && !DEMO_MODE} onChange={(e) => setEdit({ ...edit, email: e.target.value })} maxLength={200} /></div>
           <div className="grid g2">
             <div className="field"><label>Puesto</label><select value={edit.position} onChange={(e) => setEdit({ ...edit, position: e.target.value as Position })}>{Object.entries(POSITION_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
             <div className="field"><label>Rol en la plataforma</label><select value={edit.role} disabled={!can('admin')} onChange={(e) => setEdit({ ...edit, role: e.target.value as Role })}>{Object.entries(ROLE_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
-            <div className="field"><label>Región</label><input value={edit.region} onChange={(e) => setEdit({ ...edit, region: e.target.value })} maxLength={80} /></div>
-            <div className="field"><label>Instalación</label><input value={edit.site} onChange={(e) => setEdit({ ...edit, site: e.target.value })} maxLength={120} /></div>
+            <div className="field"><label>Región</label><input value={edit.region} autoComplete="off" name="region-name" onChange={(e) => setEdit({ ...edit, region: e.target.value })} maxLength={80} /></div>
+            <div className="field"><label>Instalación</label><input value={edit.site} autoComplete="off" name="site-name" onChange={(e) => setEdit({ ...edit, site: e.target.value })} maxLength={120} /></div>
           </div>
-          {!edit.id && !DEMO_MODE && <div className="field"><label>Contraseña inicial (opcional, mín. 10; si se omite se envía invitación por correo)</label><input type="password" value={password} onChange={(e) => setPassword(e.target.value)} /></div>}
+          {!edit.id && !DEMO_MODE && <div className="field"><label>Contraseña inicial (opcional, mín. 10; si se omite se envía invitación por correo)</label><input type="password" autoComplete="new-password" name="new-collaborator-password" value={password} onChange={(e) => setPassword(e.target.value)} /></div>}
           <label className="row" style={{ color: 'var(--text)' }}><input type="checkbox" style={{ width: 'auto' }} checked={edit.active} onChange={(e) => setEdit({ ...edit, active: e.target.checked })} /> Activo</label>
           {err && <div className="banner" style={{ marginTop: 8 }}>{err}</div>}
           <div className="row" style={{ marginTop: 12 }}><button className="btn primary" onClick={save}>Guardar</button><button className="btn ghost" onClick={() => setEdit(null)}>Cancelar</button></div>
